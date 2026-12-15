@@ -105,6 +105,7 @@ export default function PortfolioApp() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [toast, setToastState] = useState<string | null>(null);
   const [canvasBg, setCanvasBg] = useState("#F0F0F0");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [mobileLayers, setMobileLayers] = useState(false);
   const [mobileDesign, setMobileDesign] = useState(false);
 
@@ -208,6 +209,16 @@ export default function PortfolioApp() {
     toastTimer.current = setTimeout(() => setToastState(null), 1800);
   }, []);
 
+  const toggleTheme = useCallback(() => {
+    setTheme((current) => {
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.classList.toggle("dark", next === "dark");
+      window.localStorage.setItem("portfolio-theme", next);
+      setCanvasBg(next === "dark" ? "#171717" : "#F0F0F0");
+      return next;
+    });
+  }, []);
+
   const setTool = useCallback(
     (t: ToolId, announce = false) => {
       setToolState(t);
@@ -223,6 +234,11 @@ export default function PortfolioApp() {
     setCompact(small);
     setPresenting(small);
     setMounted(true);
+    const storedTheme = window.localStorage.getItem("portfolio-theme");
+    const initialTheme = storedTheme === "dark" ? "dark" : "light";
+    setTheme(initialTheme);
+    document.documentElement.classList.toggle("dark", initialTheme === "dark");
+    setCanvasBg(initialTheme === "dark" ? "#171717" : "#F0F0F0");
     const onResize = () => setCompact(window.innerWidth < MOBILE_BREAKPOINT);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -1363,6 +1379,8 @@ export default function PortfolioApp() {
     canvasBg,
     onCanvasBg: setCanvasBg,
     onPresent: present,
+    theme,
+    onToggleTheme: toggleTheme,
     shareUrl: typeof window !== "undefined" ? window.location.href : "",
     onCopyLink: copyLink,
     annotationsCount: pageAnnotations.length,

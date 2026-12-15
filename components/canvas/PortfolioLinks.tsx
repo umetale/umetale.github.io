@@ -40,7 +40,7 @@ export default function PortfolioLinks() {
                 target="_blank"
                 rel="noreferrer"
                 data-layer-id={`portfolio.${s.id}`}
-                className="group flex flex-col rounded-lg border border-ink/10 bg-white/60 p-5 transition-all hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_14px_30px_-16px_rgba(20,22,26,0.35)]"
+                className="group flex flex-col rounded-lg border border-ink/10 bg-paper/60 p-5 transition-all hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_14px_30px_-16px_rgba(20,22,26,0.35)]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="font-display text-[17px] font-semibold text-ink">{s.title}</h3>

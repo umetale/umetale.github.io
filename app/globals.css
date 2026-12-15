@@ -4,6 +4,49 @@
 
 :root {
   --accent-primary: #ff6b45;
+  --color-shell: #f5f5f5;
+  --color-menu: #ffffff;
+  --color-panel: #ffffff;
+  --color-surface: #f0f0f0;
+  --color-surface-hover: #e6e6e6;
+  --color-border: #e6e6e6;
+  --color-border-soft: #f0f0f0;
+  --color-surround: #f0f0f0;
+  --color-paper: #ffffff;
+  --color-ink: #1e1e1e;
+  --color-ink-soft: #5a5a5e;
+  --color-ink-strong: #111111;
+  --color-chrome-text: #1e1e1e;
+  --color-chrome-muted: #6b6b6b;
+  --color-chrome-dim: #9e9e9e;
+  --role-sireto: linear-gradient(135deg, #ffe0d6, #fff4ef);
+  --role-inductiv: linear-gradient(135deg, #e8e3ff, #f6f3ff);
+  --role-susankya: linear-gradient(135deg, #ffe2ec, #fff3f7);
+  --role-armis: linear-gradient(135deg, #d9f3ed, #f0fbf8);
+  --role-codegear: linear-gradient(135deg, #fff0d4, #fff9ec);
+}
+
+:root.dark {
+  --color-shell: #171717;
+  --color-menu: #202020;
+  --color-panel: #202020;
+  --color-surface: #292929;
+  --color-surface-hover: #343434;
+  --color-border: #353535;
+  --color-border-soft: #292929;
+  --color-surround: #171717;
+  --color-paper: #202020;
+  --color-ink: #f2f2f2;
+  --color-ink-soft: #b3b3b3;
+  --color-ink-strong: #111111;
+  --color-chrome-text: #f2f2f2;
+  --color-chrome-muted: #b3b3b3;
+  --color-chrome-dim: #858585;
+  --role-sireto: linear-gradient(135deg, #3a2924, #2b2523);
+  --role-inductiv: linear-gradient(135deg, #302d43, #292735);
+  --role-susankya: linear-gradient(135deg, #412934, #30262b);
+  --role-armis: linear-gradient(135deg, #263934, #252d2b);
+  --role-codegear: linear-gradient(135deg, #413828, #302d25);
 }
 
 ::selection {

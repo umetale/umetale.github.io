@@ -83,7 +83,7 @@ export default function PresentView({
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-end px-3 sm:px-4">
-        <div className="pointer-events-auto flex items-center gap-0.5 rounded-xl bg-ink/90 p-1 text-white shadow-pop backdrop-blur">
+        <div className="pointer-events-auto flex items-center gap-0.5 rounded-xl bg-[#111111] p-1 text-white shadow-pop backdrop-blur">
           {!compact && (
             <>
               <button type="button" aria-label="Previous frame" onClick={() => step(-1)} className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-white/10">

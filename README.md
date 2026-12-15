@@ -67,7 +67,7 @@ frame, `⇧D` Dev Mode, `⌘\` hide UI, `⌘K` command palette, `⌘⏎` present
 ## Panels
 
 - **Pages** — CV (the full document), Work, Portfolio (Adobe Portfolio +
-  Behance), Articles (Medium). Defined in `lib/pages.ts`; each page has
+  Behance), Outside the Grid (postcards, notes, and Medium writing). Defined in `lib/pages.ts`; each page has
   its own frames and its own annotations.
 - **Work page** — a video-editor style timeline (`WorkTimeline`, data in
   `lib/timeline.ts`): preview, playback controls, year ruler, one lane

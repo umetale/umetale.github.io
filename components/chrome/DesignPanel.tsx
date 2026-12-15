@@ -23,8 +23,6 @@ import {
   Copy,
   Check,
   ExternalLink,
-  Link,
-  Mail,
   X,
   Hash,
   Type,
@@ -32,13 +30,15 @@ import {
   Circle,
   Spline,
   MessageSquare,
+  Moon,
+  Sun,
   type LucideIcon,
 } from "lucide-react";
 import type { SelectionInfo } from "@/lib/editor/selection";
 import type { Annotation, Point, ShapeAnnotation, TextAnnotation } from "@/lib/editor/types";
 import { isShape } from "@/lib/editor/annotations";
 import { ZOOM_PRESETS } from "@/lib/editor/geometry";
-import { CONTACT_LINKS, EMAIL } from "@/lib/contact";
+import { EMAIL } from "@/lib/contact";
 import { LAYER_TREE } from "@/lib/layers";
 import { Checkbox, ColorField, IconButton, MenuList, NumberField, SectionHeader, SubLabel, useDismiss } from "./ui";
 
@@ -71,6 +71,8 @@ export interface DesignPanelProps {
   onPresent: () => void;
   shareUrl: string;
   onCopyLink: () => void;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
   annotationsCount: number;
   commentsCount: number;
   pageName: string;
@@ -99,21 +101,10 @@ const ALIGN = [
 
 export default function DesignPanel(props: DesignPanelProps) {
   const { tab, onTab, devMode, selection, onClose } = props;
-  const [shareOpen, setShareOpen] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [avatarOpen, setAvatarOpen] = useState(false);
-  const shareRef = useDismiss(shareOpen, () => setShareOpen(false));
   const zoomRef = useDismiss(zoomOpen, () => setZoomOpen(false));
   const moreRef = useDismiss(moreOpen, () => setMoreOpen(false));
-  const avatarRef = useDismiss(avatarOpen, () => setAvatarOpen(false));
-  const [copied, setCopied] = useState(false);
-
-  const copyLink = () => {
-    props.onCopyLink();
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
-  };
 
   const zoomItems = [
     { label: "Zoom in", hint: "+", onClick: () => { setZoomOpen(false); props.onZoomIn(); } },
@@ -171,35 +162,15 @@ export default function DesignPanel(props: DesignPanelProps) {
             <X size={14} />
           </button>
         )}
-        <div ref={avatarRef} className="relative">
-          <button
-            type="button"
-            aria-label="Account"
-            onClick={() => setAvatarOpen((v) => !v)}
-            className="flex h-7 items-center gap-1 rounded-md pl-0.5 pr-1 hover:bg-surface"
-          >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-accent to-violet-500 text-[10px] font-semibold text-white">
-              UA
-            </span>
-            <ChevronDown size={11} className="text-chrome-dim" />
-          </button>
-          {avatarOpen && (
-            <div className="absolute right-0 top-full z-50 mt-1">
-              <MenuList
-                items={[
-                  { label: "Umet Ale", hint: "Kathmandu" },
-                  { divider: true, label: "" },
-                  { label: "Email", href: `mailto:${EMAIL}`, onClick: () => setAvatarOpen(false) },
-                  ...CONTACT_LINKS.filter((l) => l.id !== "email").map((l) => ({
-                    label: l.label,
-                    href: l.href,
-                    onClick: () => setAvatarOpen(false),
-                  })),
-                ]}
-              />
-            </div>
-          )}
-        </div>
+        <button
+          type="button"
+          aria-label={props.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          title={props.theme === "dark" ? "Light mode" : "Dark mode"}
+          onClick={props.onToggleTheme}
+          className="flex h-7 w-7 items-center justify-center rounded-md text-chrome-muted hover:bg-surface hover:text-chrome-text"
+        >
+          {props.theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+        </button>
         <button
           type="button"
           aria-label="Present"
@@ -210,49 +181,12 @@ export default function DesignPanel(props: DesignPanelProps) {
           <Play size={13} strokeWidth={2} />
           <ChevronDown size={11} className="text-chrome-dim" />
         </button>
-        <div ref={shareRef} className="relative">
-          <button
-            type="button"
-            onClick={() => setShareOpen((v) => !v)}
-            className="h-7 rounded-md bg-accent px-3 text-[12px] font-medium text-white hover:bg-accent-strong"
-          >
-            Share
-          </button>
-          {shareOpen && (
-            <div className="absolute right-0 top-full z-50 mt-2 w-[300px] rounded-xl border border-border bg-panel p-3 shadow-pop animate-pop-in">
-              <div className="mb-2 text-[13px] font-semibold text-chrome-text">Share this file</div>
-              <div className="flex items-center gap-1.5 rounded-md border border-border bg-shell px-2 py-1.5">
-                <Link size={12} className="shrink-0 text-chrome-dim" />
-                <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-chrome-muted">{props.shareUrl}</span>
-                <button
-                  type="button"
-                  onClick={copyLink}
-                  className="flex h-6 shrink-0 items-center gap-1 rounded bg-accent px-2 text-[11px] font-medium text-white hover:bg-accent-strong"
-                >
-                  {copied ? <Check size={11} /> : <Copy size={11} />}
-                  {copied ? "Copied" : "Copy link"}
-                </button>
-              </div>
-              <div className="mt-1.5 text-[11px] text-chrome-dim">Anyone with the link can view.</div>
-              <div className="my-3 h-px bg-border" />
-              <div className="mb-1.5 text-[11px] font-semibold text-chrome-text">Find me elsewhere</div>
-              <div className="grid grid-cols-2 gap-1.5">
-                {CONTACT_LINKS.map((l) => (
-                  <a
-                    key={l.id}
-                    href={l.href}
-                    target={l.id === "email" ? undefined : "_blank"}
-                    rel="noreferrer"
-                    className="flex items-center gap-1.5 rounded-md border border-border px-2 py-1.5 text-[11.5px] text-chrome-text hover:border-accent/50 hover:bg-accent-bg/50"
-                  >
-                    {l.id === "email" ? <Mail size={12} /> : <ExternalLink size={12} />}
-                    {l.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+        <a
+          href={`mailto:${EMAIL}?subject=${encodeURIComponent("Book a call")}`}
+          className="ml-1 h-7 rounded-md bg-[#111111] px-3 text-[12px] font-medium leading-7 text-white hover:bg-black"
+        >
+          Book a call
+        </a>
       </div>
 
       <div className="flex h-10 shrink-0 items-center border-y border-border pl-2 pr-2">

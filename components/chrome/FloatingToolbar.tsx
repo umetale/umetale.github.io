@@ -166,7 +166,7 @@ function ToolButton({
       >
         <Icon size={16} strokeWidth={1.75} />
       </button>
-      <div className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[11px] text-white opacity-0 shadow-pop transition-opacity duration-100 group-hover:opacity-100">
+      <div className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-inkStrong px-2 py-1 text-[11px] text-white opacity-0 shadow-pop transition-opacity duration-100 group-hover:opacity-100">
         {label}
         <span className="ml-1.5 text-white/60">{shortcut}</span>
       </div>

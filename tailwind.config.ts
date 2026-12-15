@@ -1,27 +1,29 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        shell: "#F5F5F5",
-        menu: "#FFFFFF",
-        panel: "#FFFFFF",
-        surface: "#F0F0F0",
-        surfaceHover: "#E6E6E6",
+        shell: "var(--color-shell)",
+        menu: "var(--color-menu)",
+        panel: "var(--color-panel)",
+        surface: "var(--color-surface)",
+        surfaceHover: "var(--color-surface-hover)",
         border: {
-          DEFAULT: "#E6E6E6",
-          soft: "#F0F0F0",
+          DEFAULT: "var(--color-border)",
+          soft: "var(--color-border-soft)",
         },
-        surround: "#F0F0F0",
-        paper: "#FFFFFF",
-        ink: "#1E1E1E",
-        inkSoft: "#5A5A5E",
+        surround: "var(--color-surround)",
+        paper: "var(--color-paper)",
+        ink: "var(--color-ink)",
+        inkSoft: "var(--color-ink-soft)",
+        inkStrong: "var(--color-ink-strong)",
         chrome: {
-          text: "#1E1E1E",
-          muted: "#6B6B6B",
-          dim: "#9E9E9E",
+          text: "var(--color-chrome-text)",
+          muted: "var(--color-chrome-muted)",
+          dim: "var(--color-chrome-dim)",
         },
         accent: {
           DEFAULT: "#ff6b45",

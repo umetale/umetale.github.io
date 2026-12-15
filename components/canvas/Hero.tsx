@@ -166,7 +166,7 @@ export default function Hero() {
       >
         <a
           href="#work"
-          className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-[13px] font-medium text-paper shadow-[0_3px_8px_rgba(0,0,0,0.14)] transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+          className="inline-flex items-center gap-2 rounded-xl bg-inkStrong px-4 py-2.5 text-[13px] font-medium text-white shadow-[0_3px_8px_rgba(0,0,0,0.14)] transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
         >
           See selected work
           <ArrowUpRight aria-hidden="true" size={14} />

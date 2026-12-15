@@ -38,7 +38,7 @@ export default function Work({ pageId, onNavigateToWork }: WorkProps) {
             <article
               key={project.id}
               data-layer-id={`work.${project.id}`}
-              className="group flex min-w-0 flex-col overflow-hidden rounded-[16px] border border-ink/10 bg-white/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-[0_10px_26px_-16px_rgba(20,22,26,0.32)]"
+              className="group flex min-w-0 flex-col overflow-hidden rounded-[16px] border border-ink/10 bg-paper/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-[0_10px_26px_-16px_rgba(20,22,26,0.32)]"
             >
               <div className="relative aspect-[2/1] overflow-hidden bg-ink/5">
                 {preview && (
@@ -85,7 +85,7 @@ export default function Work({ pageId, onNavigateToWork }: WorkProps) {
                       href={project.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[11px] font-medium text-paper shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-inkStrong px-3 py-1.5 text-[11px] font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
                     >
                       Visit
                       <ArrowUpRight aria-hidden="true" size={12} />
@@ -103,7 +103,7 @@ export default function Work({ pageId, onNavigateToWork }: WorkProps) {
           <button
             type="button"
             onClick={onNavigateToWork}
-            className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-[12px] font-medium text-paper shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+            className="inline-flex items-center gap-2 rounded-xl bg-inkStrong px-4 py-2.5 text-[12px] font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
           >
             View all work
             <ArrowRight aria-hidden="true" size={14} />

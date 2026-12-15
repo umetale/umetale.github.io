@@ -94,9 +94,21 @@ export const LAYER_TREE: LayerNode[] = [
   },
   {
     id: "articles",
-    name: "articles",
+    name: "outside-the-grid",
     kind: "frame",
-    children: [{ id: "articles.medium", name: "Medium", kind: "link" }],
+    children: [
+      { id: "articles.self-portrait", name: "Self-portrait", kind: "image" },
+      { id: "articles.chess", name: "Blitz", kind: "image" },
+      { id: "articles.game-note", name: "Game note", kind: "text" },
+      { id: "articles.football", name: "Football", kind: "image" },
+      { id: "articles.hills", name: "The hills", kind: "image" },
+      { id: "articles.group-photo", name: "One for the archive", kind: "image" },
+      { id: "articles.only-picture", name: "The only picture of me", kind: "text" },
+      { id: "articles.artwork", name: "Artwork", kind: "image" },
+      { id: "articles.color-study", name: "Color study", kind: "image" },
+      { id: "articles.medium", name: "Medium", kind: "link" },
+      { id: "articles.photo-note", name: "Photo note", kind: "text" },
+    ],
   },
   { id: "background", name: "Background", kind: "frame", locked: true },
 ];

@@ -13,7 +13,7 @@ export const PAGES: PageDef[] = [
   },
   { id: "work", name: "Work", sections: ["timeline", "work", "gallery", "background"] },
   { id: "portfolio", name: "Portfolio", sections: ["portfolio", "background"] },
-  { id: "articles", name: "Articles", sections: ["articles", "background"] },
+  { id: "articles", name: "Outside the Grid", sections: ["articles", "background"] },
 ];
 
 export const DEFAULT_PAGE = PAGES[0].id;

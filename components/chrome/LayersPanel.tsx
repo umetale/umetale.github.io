@@ -219,7 +219,7 @@ export default function LayersPanel(props: LayersPanelProps) {
             onClick={() => setMenuOpen((v) => !v)}
             className={`flex h-7 items-center gap-1 rounded-md pl-1 pr-1.5 hover:bg-surface ${menuOpen ? "bg-surface" : ""}`}
           >
-            <span className="flex h-5 w-5 items-center justify-center rounded-[5px] bg-ink font-display text-[11px] font-semibold text-white">
+            <span className="flex h-5 w-5 items-center justify-center rounded-[5px] bg-inkStrong font-display text-[11px] font-semibold text-white">
               U
             </span>
             <ChevronDown size={11} className="text-chrome-dim" />
