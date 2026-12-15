@@ -6,6 +6,8 @@ import PaperContent from "@/components/canvas/PaperContent";
 
 interface PresentViewProps {
   sections: string[];
+  pageId: string;
+  onSelectPage: (id: string) => void;
   hidden: Record<string, boolean>;
   opacity: Record<string, number>;
   /** Layer-move rules from the canvas, so Present shows the same arrangement. */
@@ -17,9 +19,25 @@ interface PresentViewProps {
 
 // Figma's "Present": the frames, full-bleed, nothing else. ↑/↓ steps between
 // frames; Esc returns to the canvas.
-export default function PresentView({ sections, hidden, opacity, offsetCss, onExit, compact }: PresentViewProps) {
+export default function PresentView({
+  sections,
+  pageId,
+  onSelectPage,
+  hidden,
+  opacity,
+  offsetCss,
+  onExit,
+  compact,
+}: PresentViewProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const noop = useCallback(() => {}, []);
+  const navigatePage = useCallback(
+    (id: string) => {
+      onSelectPage(id);
+      scrollRef.current?.scrollTo({ top: 0 });
+    },
+    [onSelectPage]
+  );
 
   const step = useCallback((dir: 1 | -1) => {
     const root = scrollRef.current;
@@ -53,7 +71,14 @@ export default function PresentView({ sections, hidden, opacity, offsetCss, onEx
       <div ref={scrollRef} className="chrome-scroll min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-[1160px]">
           {offsetCss && <style>{offsetCss}</style>}
-          <PaperContent sections={sections} hidden={hidden} opacity={opacity} registerSection={noop} />
+          <PaperContent
+            sections={sections}
+            pageId={pageId}
+            onSelectPage={navigatePage}
+            hidden={hidden}
+            opacity={opacity}
+            registerSection={noop}
+          />
         </div>
       </div>
 

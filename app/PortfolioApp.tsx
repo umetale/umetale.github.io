@@ -1294,6 +1294,8 @@ export default function PortfolioApp() {
     return (
       <PresentView
         sections={orderedSections}
+        pageId={pageId}
+        onSelectPage={selectPage}
         hidden={hiddenSections}
         opacity={sectionOpacity}
         offsetCss={offsetCss}
@@ -1421,6 +1423,8 @@ export default function PortfolioApp() {
                 {offsetCss && <style>{offsetCss}</style>}
                 <PaperContent
                   sections={orderedSections}
+                  pageId={pageId}
+                  onSelectPage={selectPage}
                   hidden={hiddenSections}
                   opacity={sectionOpacity}
                   registerSection={registerSection}

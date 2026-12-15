@@ -19,7 +19,6 @@ const SECTION_MAP: Record<string, React.ComponentType> = {
   hero: Hero,
   about: About,
   experience: Experience,
-  work: Work,
   toolkit: Toolkit,
   contact: Contact,
   portfolio: PortfolioLinks,
@@ -32,6 +31,8 @@ const SECTION_MAP: Record<string, React.ComponentType> = {
 interface PaperContentProps {
   /** Which top-level frames to render, in document order (the current page). */
   sections: string[];
+  pageId: string;
+  onSelectPage: (id: string) => void;
   hidden: Record<string, boolean>;
   opacity: Record<string, number>;
   registerSection: (id: string, el: HTMLDivElement | null) => void;
@@ -39,11 +40,22 @@ interface PaperContentProps {
 
 // Memoized so canvas chrome (scroll, hover, selection) re-rendering doesn't
 // re-render the whole portfolio each frame.
-const PaperContent = memo(function PaperContent({ sections, hidden, opacity, registerSection }: PaperContentProps) {
+const PaperContent = memo(function PaperContent({
+  sections,
+  pageId,
+  onSelectPage,
+  hidden,
+  opacity,
+  registerSection,
+}: PaperContentProps) {
   return (
     <>
       {sections.map((id) => LAYER_TREE.find((l) => l.id === id)!).filter(Boolean).map((layer) => {
         const Comp = SECTION_MAP[layer.id];
+        const content =
+          layer.id === "work" ? (
+            <Work pageId={pageId} onNavigateToWork={() => onSelectPage("work")} />
+          ) : Comp ? <Comp /> : null;
         return (
           <SectionFrame
             key={layer.id}
@@ -52,7 +64,7 @@ const PaperContent = memo(function PaperContent({ sections, hidden, opacity, reg
             visible={!hidden[layer.id]}
             opacity={opacity[layer.id] ?? 100}
           >
-            <Comp />
+            {content}
           </SectionFrame>
         );
       })}

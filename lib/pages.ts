@@ -9,7 +9,7 @@ export const PAGES: PageDef[] = [
   {
     id: "cv",
     name: "CV",
-    sections: ["hero", "about", "experience", "work", "toolkit", "contact", "background"],
+    sections: ["hero", "experience", "work", "toolkit", "contact", "background"],
   },
   { id: "work", name: "Work", sections: ["timeline", "work", "gallery", "background"] },
   { id: "portfolio", name: "Portfolio", sections: ["portfolio", "background"] },

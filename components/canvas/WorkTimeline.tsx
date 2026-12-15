@@ -155,6 +155,8 @@ export default function WorkTimeline() {
         </span>
       </div>
 
+      
+
       <div
         ref={rootRef}
         className="overflow-hidden rounded-2xl bg-[#0B0D12] text-white shadow-[0_30px_80px_-30px_rgba(11,13,18,0.7)] ring-1 ring-white/10"

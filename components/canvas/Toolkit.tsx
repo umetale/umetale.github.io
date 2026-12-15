@@ -20,6 +20,26 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import {
+  siClaude,
+  siCss,
+  siCursor,
+  siFigma,
+  siFramer,
+  siGooglegemini,
+  siHtml5,
+  siJavascript,
+  siLooker,
+  siLunacy,
+  siPerplexity,
+  siPython,
+  siReplit,
+  siSketch,
+  siStackblitz,
+  siTailwindcss,
+  siV0,
+  type SimpleIcon,
+} from "simple-icons";
 import { TOOLKIT_GROUPS } from "@/lib/toolkit";
 
 const GROUP_ICONS: Record<string, LucideIcon> = {
@@ -29,6 +49,26 @@ const GROUP_ICONS: Record<string, LucideIcon> = {
   "design-tools": Palette,
   development: Code2,
   "data-programming": BarChart3,
+};
+
+const BRAND_LOGOS: Record<string, SimpleIcon> = {
+  Claude: siClaude,
+  Gemini: siGooglegemini,
+  Perplexity: siPerplexity,
+  Cursor: siCursor,
+  v0: siV0,
+  Replit: siReplit,
+  Bolt: siStackblitz,
+  Framer: siFramer,
+  Figma: siFigma,
+  Lunacy: siLunacy,
+  Sketch: siSketch,
+  HTML: siHtml5,
+  CSS: siCss,
+  "Tailwind CSS": siTailwindcss,
+  JavaScript: siJavascript,
+  Python: siPython,
+  "Google Data Studio": siLooker,
 };
 
 const SKILL_ICONS: Record<string, LucideIcon> = {
@@ -69,64 +109,75 @@ const SKILL_ICONS: Record<string, LucideIcon> = {
 
 export default function Toolkit() {
   return (
-    <div className="border-t border-ink/10 px-8 py-16 sm:px-14 md:px-20">
-      <div className="grid gap-8 md:grid-cols-[160px_1fr] md:gap-14">
-        <span className="font-mono text-[12px] text-inkSoft">04 — Skills</span>
-
-        <div className="min-w-0">
-          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-[20px] font-medium tracking-[-0.02em] text-ink">
-              Technical skills
-            </h2>
-            <span className="text-[13px] text-inkSoft">What I make things with</span>
-          </div>
-
-          <div className="border-t border-ink/10">
-            {TOOLKIT_GROUPS.map((group) => {
-              const GroupIcon = GROUP_ICONS[group.id];
-              return (
-                <div
-                  key={group.id}
-                  data-layer-id={`toolkit.${group.id}`}
-                  className="grid gap-3 border-b border-ink/10 py-4 md:grid-cols-[160px_minmax(0,1fr)] md:gap-5"
-                >
-                  <div className="flex items-center gap-2.5 self-start pt-1">
-                    <GroupIcon
-                      aria-hidden="true"
-                      size={15}
-                      strokeWidth={1.8}
-                      className="shrink-0 text-inkSoft"
-                    />
-                    <span className="text-[13px] text-inkSoft">{group.label}</span>
-                    <span className="font-mono text-[11px] text-inkSoft/60">
-                      {group.items.length}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((skill) => {
-                      const SkillIcon = SKILL_ICONS[skill] ?? GroupIcon;
-                      return (
-                        <span
-                          key={skill}
-                          className="group/chip inline-flex items-center gap-1.5 rounded-lg bg-ink/[0.045] px-3 py-2 text-[13px] text-inkSoft transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-accent-bg hover:text-ink hover:shadow-[0_3px_10px_rgba(30,30,30,0.07)] motion-reduce:transform-none motion-reduce:transition-none"
-                        >
-                          <SkillIcon
-                            aria-hidden="true"
-                            size={14}
-                            strokeWidth={1.8}
-                            className="shrink-0 text-inkSoft transition-colors duration-200 group-hover/chip:text-accent motion-reduce:transition-none"
-                          />
-                          {skill}
-                        </span>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+    <div className="scroll-mt-6 border-t border-ink/10 px-4 py-12 sm:px-6 sm:py-14 md:px-8">
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h2 className="flex items-center gap-2 font-display text-[18px] font-semibold text-ink">
+            <span aria-hidden="true" className="h-2 w-2 rounded-[2px] bg-accent" />
+            Technical toolkit
+          </h2>
+          <p className="mt-1 text-[13px] text-inkSoft sm:text-[14px]">
+            The technical skills I&apos;ve developed and the tools I&apos;ve used in my work.
+          </p>
         </div>
+      </div>
+
+      <div className="border-t border-ink/10">
+        {TOOLKIT_GROUPS.map((group) => {
+          const GroupIcon = GROUP_ICONS[group.id];
+          return (
+            <div
+              key={group.id}
+              data-layer-id={`toolkit.${group.id}`}
+              className="grid gap-3 border-b border-ink/10 py-4 md:grid-cols-[160px_minmax(0,1fr)] md:gap-5"
+            >
+              <div className="flex items-center gap-2.5 self-start pt-1">
+                <GroupIcon
+                  aria-hidden="true"
+                  size={15}
+                  strokeWidth={1.8}
+                  className="shrink-0 text-inkSoft"
+                />
+                <span className="text-[13px] text-inkSoft">{group.label}</span>
+                <span className="font-mono text-[11px] text-inkSoft/60">
+                  {group.items.length}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-2 ">
+                {group.items.map((skill) => {
+                  const SkillIcon = SKILL_ICONS[skill] ?? GroupIcon;
+                  const brandLogo = BRAND_LOGOS[skill];
+                  return (
+                    <span
+                      key={skill}
+                      className="group/chip inline-flex items-center gap-1.5 rounded-lg bg-ink/[0.045] px-3 py-2 text-[13px] text-inkSoft transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-accent-bg hover:text-ink hover:shadow-[0_3px_10px_rgba(30,30,30,0.07)] motion-reduce:transform-none motion-reduce:transition-none"
+                    >
+                      {brandLogo ? (
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          className="h-[14px] w-[14px] shrink-0"
+                          style={{ color: `#${brandLogo.hex}` }}
+                        >
+                          <path d={brandLogo.path} fill="currentColor" />
+                        </svg>
+                      ) : (
+                        <SkillIcon
+                          aria-hidden="true"
+                          size={14}
+                          strokeWidth={1.8}
+                          className="shrink-0 text-inkSoft transition-colors duration-200  group-hover/chip:text-accent motion-reduce:transition-none"
+                        />
+                      )}
+                      {skill}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
