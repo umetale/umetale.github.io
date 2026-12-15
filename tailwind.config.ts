@@ -24,11 +24,11 @@ const config: Config = {
           dim: "#9E9E9E",
         },
         accent: {
-          DEFAULT: "#0D99FF",
-          strong: "#0B7FD6",
-          soft: "#7CC4FF",
-          bg: "rgba(13,153,255,0.10)",
-          line: "rgba(13,153,255,0.45)",
+          DEFAULT: "#ff6b45",
+          strong: "#df4f2e",
+          soft: "#ffb5a2",
+          bg: "rgba(255,107,69,0.10)",
+          line: "rgba(255,107,69,0.45)",
         },
       },
       fontFamily: {

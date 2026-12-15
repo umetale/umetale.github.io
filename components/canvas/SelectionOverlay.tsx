@@ -52,7 +52,7 @@ export default function SelectionOverlay({ items, onHandlePointerDown, showSizes
                 top: y,
                 width: w,
                 height: h,
-                outline: `${selected ? 1.5 : 1.5}px solid #0D99FF`,
+                outline: `${selected ? 1.5 : 1.5}px solid #ff6b45`,
                 outlineOffset: -0.5,
               }}
             />

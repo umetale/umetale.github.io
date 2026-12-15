@@ -6,23 +6,41 @@ export interface ToolkitGroup {
 
 export const TOOLKIT_GROUPS: ToolkitGroup[] = [
   {
-    id: "design",
-    label: "Design",
-    items: ["Product design", "UX research", "Design systems", "Design tokens", "Prototyping"],
+    id: "product-design",
+    label: "Product design",
+    items: [
+      "Product Design",
+      "Interaction Design",
+      "Visual Design",
+      "Design Systems",
+      "Component Libraries",
+      "UX Research",
+      "Prototyping",
+    ],
   },
   {
-    id: "tools",
-    label: "Tools",
-    items: ["Figma", "Figma plugin dev", "FigJam"],
+    id: "ai-tools",
+    label: "AI tools",
+    items: ["ChatGPT", "Claude", "Gemini", "Perplexity", "Midjourney"],
   },
   {
-    id: "built",
-    label: "Built",
-    items: ["TokenBridge — Figma plugin", "Tonalis — OKLCH color workbench"],
+    id: "ai-development",
+    label: "AI development & prototyping",
+    items: ["Cursor", "Lovable", "v0", "Replit", "Bolt", "Framer"],
   },
   {
-    id: "also",
-    label: "Also into",
-    items: ["AI alignment", "ML safety", "Full-stack dev"],
+    id: "design-tools",
+    label: "Design tools",
+    items: ["Figma", "Adobe XD", "Lunacy", "Sketch", "Adobe Photoshop", "Adobe Illustrator"],
+  },
+  {
+    id: "development",
+    label: "Development",
+    items: ["HTML", "CSS", "Tailwind CSS", "JavaScript"],
+  },
+  {
+    id: "data-programming",
+    label: "Data & programming",
+    items: ["Python", "SQL", "Excel", "Power BI", "Google Data Studio"],
   },
 ];

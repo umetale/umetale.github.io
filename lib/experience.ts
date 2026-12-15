@@ -1,43 +1,74 @@
 export interface Role {
   id: string;
   org: string;
+  location: string;
+  initials: string;
   title: string;
   period: string;
-  description: string;
+  current?: boolean;
+  highlights: string[];
 }
 
 export const ROLES: Role[] = [
   {
     id: "sireto",
     org: "Sireto Technology",
-    title: "UI/UX Designer",
-    period: "Current · Kathmandu",
-    description:
-      "Design across Sireto's product line — LedgerCore, Egards, and the HSCode Platform — plus the shared SaaSBase design system. Currently lead designer on drepID, a decentralized voting product.",
+    location: "Kathmandu, Nepal",
+    initials: "ST",
+    title: "UI/UX Designer (Lead)",
+    period: "December 2024 – Present",
+    current: true,
+    highlights: [
+      "Design AI-powered digital products across compliance, Web3, and CRM, while developing scalable design systems, reusable component libraries, and token-based design architectures.",
+    ],
   },
   {
-    id: "broadway",
-    org: "Broadway Infosys",
-    title: "UI/UX Instructor",
-    period: "Part-time",
-    description:
-      "Teaches UI/UX design to the next batch of Nepali product designers, from fundamentals through portfolio-ready case studies.",
+    id: "inductiv",
+    org: "Inductiv AI Labs Pte. Ltd.",
+    location: "Singapore",
+    initials: "IA",
+    title: "Product Design Consultant (Part-time)",
+    period: "June 2025 – August 2025",
+    highlights: [
+      "Designed an AI-integrated Work-Applied Learning platform to guide participants through their WAL journey.",
+      "Led end-to-end product design for Finn AI, simplifying complex financial workflows with cash-position forecasts, scenario analysis, and automated reporting.",
+    ],
   },
   {
-    id: "studio",
-    org: "Independent studio",
-    title: "Design + development",
-    period: "Alongside the above",
-    description:
-      "Runs a small studio that pairs design with full-stack development for clients who need both under one roof.",
+    id: "susankya",
+    org: "Susankya Global",
+    location: "Lalitpur, Nepal",
+    initials: "SG",
+    title: "UI/UX Designer (Lead)",
+    period: "April 2024 – December 2024",
+    highlights: [
+      "Independently led end-to-end design for Kiwiread, an online SAT and PTE learning platform, from research and ideation through UX and interface design.",
+      "Mentored junior designers through regular design sessions, critiques, visual guidance, and collaborative problem-solving.",
+    ],
   },
   {
-    id: "earlier",
-    org: "Susankya Global · Armis Tech · eXtensoData · CodeGear Themes",
-    title: "Earlier design roles",
-    period: "Before Sireto",
-    description:
-      "Five-plus years of UI/UX and product design across agencies and product teams before joining Sireto.",
+    id: "armis",
+    org: "Armis Tech",
+    location: "Lalitpur, Nepal",
+    initials: "AT",
+    title: "UI/UX Designer (Founding Designer)",
+    period: "February 2022 – August 2023",
+    highlights: [
+      "As founding designer for Roam, a hotel-booking platform, contributed to early product discovery, research, and end-to-end design.",
+      "Defined Roam's loyalty strategy, including membership tiers, rewards, points valuation, redemption, and expiry.",
+      "Led product design for KRANE, a construction CRM, covering project tracking, scheduling, bills of materials, and workflow management with a cross-functional San Francisco team.",
+    ],
+  },
+  {
+    id: "codegear",
+    org: "CodeGear Themes",
+    location: "Nepal",
+    initials: "CG",
+    title: "Graphic Designer",
+    period: "June 2020 – January 2022",
+    highlights: [
+      "Designed e-commerce website templates and components for WordPress and Shopify, maintaining visual consistency and usability across 15+ client projects.",
+    ],
   },
 ];
 

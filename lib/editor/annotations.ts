@@ -5,7 +5,7 @@ export const STORAGE_KEY = "umet-portfolio.annotations.v1";
 export const COLORS = {
   shapeFill: "#D9D9D9",
   frameFill: "#FFFFFF",
-  stroke: "#1E1E1E",
+  stroke: "#ff6b45",
   text: "#1E1E1E",
 };
 

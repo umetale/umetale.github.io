@@ -20,7 +20,10 @@ import {
   Lock,
   Search,
   PanelLeftClose,
-  Plus,
+  FileText,
+  Briefcase,
+  Layers,
+  Newspaper,
   X,
   RotateCcw,
   type LucideIcon,
@@ -40,6 +43,13 @@ const KIND_ICON: Record<LayerKind, LucideIcon> = {
   component: Component,
   link: Link,
   chip: LayoutGrid,
+};
+
+const PAGE_ICON: Record<string, LucideIcon> = {
+  cv: FileText,
+  work: Briefcase,
+  portfolio: Layers,
+  articles: Newspaper,
 };
 
 const ANN_ICON: Record<Annotation["kind"], LucideIcon> = {
@@ -251,7 +261,6 @@ export default function LayersPanel(props: LayersPanelProps) {
           umet-ale-portfolio
           <ChevronDown size={13} className="text-chrome-dim" />
         </button>
-        <div className="mt-0.5 text-[11.5px] text-chrome-muted">Drafts · Umet Ale</div>
       </div>
 
       <div className="flex h-10 shrink-0 items-center gap-1 border-y border-border px-3">
@@ -310,23 +319,27 @@ export default function LayersPanel(props: LayersPanelProps) {
             <>
               <div className="flex h-9 items-center justify-between px-4 pt-1">
                 <span className="text-[11px] font-semibold text-chrome-text">Pages</span>
-                <span className="flex h-6 w-6 cursor-default items-center justify-center rounded-md text-chrome-dim">
-                  <Plus size={13} />
-                </span>
               </div>
               <div className="space-y-0.5 px-2 pb-2">
                 {PAGES.map((p) => {
                   const active = p.id === pageId;
+                  const PageIcon = PAGE_ICON[p.id];
                   return (
                     <button
                       key={p.id}
                       type="button"
                       onClick={() => onSelectPage(p.id)}
-                      className={`flex h-8 w-full items-center rounded-md px-2.5 text-left text-[12px] transition-colors ${
+                      className={`flex h-7 w-full items-center gap-2 rounded-md px-2.5 text-left text-[12px] transition-colors ${
                         active ? "bg-surface font-medium text-chrome-text" : "text-chrome-text hover:bg-surface/60"
                       }`}
                     >
-                      {p.name}
+                      <PageIcon
+                        aria-hidden="true"
+                        size={14}
+                        strokeWidth={1.75}
+                        className={active ? "text-chrome-text" : "text-chrome-muted"}
+                      />
+                      <span>{p.name}</span>
                     </button>
                   );
                 })}
@@ -667,7 +680,7 @@ function AssetsTab({ onSelect }: { onSelect: (id: string) => void }) {
         ["Paper", "#FFFFFF"],
         ["Ink", "#1E1E1E"],
         ["Ink / soft", "#5A5A5E"],
-        ["Accent", "#0D99FF"],
+        ["Accent", "#ff6b45"],
         ["Canvas", "#F0F0F0"],
       ].map(([name, hex]) => (
         <div key={name} className="flex h-7 items-center gap-2 px-4 hover:bg-surface">

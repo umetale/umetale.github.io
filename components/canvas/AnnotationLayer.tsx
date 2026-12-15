@@ -91,7 +91,7 @@ export default function AnnotationLayer({
         )}
         {draft && draft.kind === "path" && !draft.freehand &&
           draft.points.map((p, i) => (
-            <circle key={i} cx={p.x} cy={p.y} r={3 / zoom} fill="#fff" stroke="#0D99FF" strokeWidth={1 / zoom} />
+            <circle key={i} cx={p.x} cy={p.y} r={3 / zoom} fill="#fff" stroke="#ff6b45" strokeWidth={1 / zoom} />
           ))}
       </svg>
 
@@ -125,8 +125,8 @@ function PathEl({ a, pe, interactive }: { a: PathAnnotation; pe: string; interac
 function DraftShape({ draft, zoom }: { draft: Extract<Draft, { kind: "frame" | "rect" | "ellipse" }>; zoom: number }) {
   const r = normalizeRect(draft.start, draft.current, draft.shift);
   const common = {
-    fill: draft.kind === "frame" ? "rgba(255,255,255,0.5)" : "rgba(13,153,255,0.12)",
-    stroke: "#0D99FF",
+    fill: draft.kind === "frame" ? "rgba(255,255,255,0.5)" : "rgba(255,107,69,0.12)",
+    stroke: "#ff6b45",
     strokeWidth: 1 / zoom,
   };
   return draft.kind === "ellipse" ? (

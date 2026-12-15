@@ -13,6 +13,7 @@ import PaperContent from "@/components/canvas/PaperContent";
 import AnnotationLayer from "@/components/canvas/AnnotationLayer";
 import SelectionOverlay, { type Corner, type OverlayItem } from "@/components/canvas/SelectionOverlay";
 import CommentLayer from "@/components/canvas/CommentLayer";
+import RealtimeCursor from "@/components/canvas/RealtimeCursor";
 import { LAYER_TREE, findLayer, sectionOf, type LayerKind } from "@/lib/layers";
 import { DEFAULT_PAGE, PAGES, findPage } from "@/lib/pages";
 import { TOOLS, DRAWING_TOOLS, toolForKey, type ToolId } from "@/lib/tools";
@@ -1396,9 +1397,9 @@ export default function PortfolioApp() {
           onPointerLeave={() => setHoveredId(null)}
           // Links and images are natively draggable; that would hijack a layer drag.
           onDragStart={(e) => e.preventDefault()}
-          className="canvas-scroll absolute inset-0 overflow-auto"
+          className={`canvas-scroll absolute inset-0 overflow-auto ${effectiveTool === "move" ? "cursor-realtime" : ""}`}
           style={{
-            background: canvasBg,
+            backgroundColor: canvasBg,
             touchAction: DRAWING_TOOLS.includes(tool) || tool === "text" || tool === "comment" ? "none" : "auto",
           }}
         >
@@ -1438,6 +1439,7 @@ export default function PortfolioApp() {
           </div>
         </div>
 
+        {effectiveTool === "move" && <RealtimeCursor containerRef={scrollRef} />}
         <SelectionOverlay items={overlayItems} onHandlePointerDown={onHandlePointerDown} showSizes />
         <CommentLayer
           comments={comments}

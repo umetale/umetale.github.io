@@ -622,7 +622,7 @@ function PageBody(props: DesignPanelProps) {
             ["Paper", "#FFFFFF"],
             ["Ink", "#1E1E1E"],
             ["Ink / soft", "#5A5A5E"],
-            ["Accent", "#0D99FF"],
+            ["Accent", "#ff6b45"],
           ].map(([name, hex]) => (
             <div key={name} className="flex h-6 items-center gap-2 rounded px-1 hover:bg-surface">
               <span className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: hex }} />

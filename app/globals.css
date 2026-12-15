@@ -2,8 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --accent-primary: #ff6b45;
+}
+
 ::selection {
-  background: #0d99ff;
+  background: var(--accent-primary);
   color: #fff;
 }
 
@@ -49,6 +53,12 @@ html {
   background: transparent;
 }
 
+.canvas-scroll {
+  background-image: radial-gradient(circle, rgba(30, 30, 30, 0.16) 1px, transparent 1.2px);
+  background-position: 0 0;
+  background-size: 20px 20px;
+}
+
 /* Number fields: no spinners, they behave like Figma's drag/typing fields */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
@@ -73,15 +83,20 @@ kbd.kbd {
 /* Custom cursors for the annotation tools */
 .cursor-comment {
   cursor:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M4 4h16v12H9l-5 4z' fill='%230d99ff' stroke='white' stroke-width='1.5'/></svg>")
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M4 4h16v12H9l-5 4z' fill='%23ff6b45' stroke='white' stroke-width='1.5'/></svg>")
       4 20,
     crosshair;
 }
 .cursor-pen {
   cursor:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m12 19 7-7 3 3-7 7-3-3z' fill='white'/><path d='m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z' fill='white'/><path d='m2 2 7.586 7.586'/><circle cx='11' cy='11' r='2' fill='%230d99ff'/></svg>")
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m12 19 7-7 3 3-7 7-3-3z' fill='white'/><path d='m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z' fill='white'/><path d='m2 2 7.586 7.586'/><circle cx='11' cy='11' r='2' fill='%23ff6b45'/></svg>")
       2 2,
     crosshair;
+}
+
+.cursor-realtime,
+.cursor-realtime *:not(.handle) {
+  cursor: none !important;
 }
 
 .comment-pin {
@@ -90,7 +105,7 @@ kbd.kbd {
 
 /* Selection handles keep crisp edges at every zoom */
 .handle {
-  box-shadow: 0 0 0 1px #0d99ff;
+  box-shadow: 0 0 0 1px var(--accent-primary);
 }
 
 .text-annotation[contenteditable]:empty::before {
