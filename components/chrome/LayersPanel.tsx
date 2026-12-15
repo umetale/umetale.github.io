@@ -210,7 +210,7 @@ export default function LayersPanel(props: LayersPanelProps) {
   ];
 
   return (
-    <div className="flex h-full w-[248px] shrink-0 flex-col border-r border-border bg-panel text-[12px]">
+    <div className="flex h-full w-[248px] shrink-0 flex-col border-r border-border bg-panel font-sans text-[12px]">
       <div className="flex h-11 shrink-0 items-center justify-between px-3">
         <div ref={menuRef} className="relative">
           <button

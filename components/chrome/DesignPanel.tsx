@@ -159,7 +159,7 @@ export default function DesignPanel(props: DesignPanelProps) {
     : [];
 
   return (
-    <div className="flex h-full w-[264px] shrink-0 flex-col border-l border-border bg-panel text-[12px]">
+    <div className="flex h-full w-[264px] shrink-0 flex-col border-l border-border bg-panel font-sans text-[12px]">
       <div className="flex h-11 shrink-0 items-center justify-end gap-1 px-3">
         {onClose && (
           <button

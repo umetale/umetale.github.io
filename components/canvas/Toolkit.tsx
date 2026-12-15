@@ -75,7 +75,7 @@ export default function Toolkit() {
 
         <div className="min-w-0">
           <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-[20px] font-medium tracking-tight text-ink">
+            <h2 className="font-display text-[20px] font-medium tracking-[-0.02em] text-ink">
               Technical skills
             </h2>
             <span className="text-[13px] text-inkSoft">What I make things with</span>

@@ -59,6 +59,10 @@ html {
   background-size: 20px 20px;
 }
 
+[class~="text-[12px]"]:not(.font-sans) {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 /* Number fields: no spinners, they behave like Figma's drag/typing fields */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
@@ -71,7 +75,7 @@ input[type="number"] {
 }
 
 kbd.kbd {
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
   font-size: 10px;
   line-height: 14px;
   padding: 0 4px;

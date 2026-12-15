@@ -34,7 +34,7 @@ export default function Hero() {
       >
         <span
           aria-hidden="true"
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/10 bg-[#f7eee8] font-display text-[15px] font-semibold tracking-tight text-ink"
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/10 bg-[#f7eee8] font-display text-[15px] font-semibold tracking-[-0.02em] text-ink"
         >
           UA
         </span>
@@ -49,7 +49,7 @@ export default function Hero() {
       <motion.h1
         variants={item}
         data-layer-id="hero.title"
-        className="max-w-4xl font-display text-[36px] font-semibold leading-[1.08] tracking-[-0.045em] text-ink sm:text-[48px] md:text-[60px]"
+        className="max-w-4xl font-display text-[36px] font-semibold leading-[1.08] tracking-[-0.02em] text-ink sm:text-[48px] md:text-[60px]"
       >
         I design products that{" "}
         <span className="text-accent">make complex work feel simple.</span>
