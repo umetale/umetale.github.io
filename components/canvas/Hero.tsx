@@ -32,7 +32,7 @@ export default function Hero() {
       variants={container}
       initial="hidden"
       animate="show"
-      className="flex min-h-[680px] flex-col px-4 py-4 sm:px-6 sm:py-6 md:min-h-[720px] md:px-8"
+      className="flex min-h-[680px] flex-col px-4 py-4 sm:px-6 sm:py-6 md:min-h-[720px] md:px-32 md:pt-24 md:pb-12"
     >
       <motion.div
         variants={item}

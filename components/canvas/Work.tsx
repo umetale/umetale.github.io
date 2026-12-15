@@ -13,7 +13,7 @@ export default function Work({ pageId, onNavigateToWork }: WorkProps) {
   const projects = isWorkPage ? PROJECTS : PROJECTS.slice(0, 3);
 
   return (
-    <div className="scroll-mt-6 border-t border-ink/10 px-4 py-12 sm:px-6 sm:py-14 md:px-8">
+    <div className="scroll-mt-6 border-t border-ink/10 px-4 py-12 sm:px-6 sm:py-14 md:px-32 md:py-12">
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h2 className="flex items-center gap-2 font-display text-[18px] font-semibold text-ink">

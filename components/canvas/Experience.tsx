@@ -31,15 +31,8 @@ const ROLE_MARKERS: Record<string, { background: string; borderColor: string; co
 
 export default function Experience() {
   return (
-    <div className="scroll-mt-6 border-t border-ink/10 px-4 py-12 sm:px-6 sm:py-14 md:px-8">
-      {/* <div className="flex items-center justify-between gap-4 border-b border-ink/10 pb-3">
-        <span className="font-mono text-[12px] uppercase tracking-wide text-inkSoft">
-          Experience
-        </span>
-        <span className="font-mono text-[11px] text-inkSoft/70">2020 — Present</span>
-      </div> */}
-
-            <div className="mb-6 flex items-start justify-between gap-4">
+    <div className="scroll-mt-6 border-t border-ink/10 px-4 py-12 sm:px-6 sm:py-14 md:px-32 md:py-12">
+      <div className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h2 className="flex items-center gap-2 font-display text-[18px] font-semibold text-ink">
             <span aria-hidden="true" className="h-2 w-2 rounded-[2px] bg-accent" />

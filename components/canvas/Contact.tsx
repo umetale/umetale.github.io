@@ -3,7 +3,7 @@ import { CONTACT_LINKS } from "@/lib/contact";
 
 export default function Contact() {
   return (
-    <div className="border-t border-ink/10 px-8 py-16 sm:px-14 md:px-20">
+    <div className="border-t border-ink/10 px-8 py-16 sm:px-14 md:px-32 md:py-12">
       <div className="grid gap-8 md:grid-cols-[160px_1fr] md:gap-14">
         <span className="font-mono text-[12px] text-inkSoft">05 — Contact</span>
 
